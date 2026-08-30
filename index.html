@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amir Mohammad Mofateh — AI · Cybersecurity · Networks</title>
+<meta name="description" content="Amir Mohammad Mofateh — Computer Engineering student at Isfahan University of Technology, building systems across AI, cybersecurity, and networks: VPNs, key-value stores, RISC-V processors, and more.">
+<meta name="theme-color" content="#0a0e14">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='12' rx='10.5' ry='4' fill='none' stroke='%23fb923c' stroke-width='1.3' transform='rotate(-24 12 12)'/%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%2322d3ee' stroke-width='1.3'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg-soft:#0d131b;
+    --panel:#111926;
+    --panel-2:#0e1520;
+    --border:#1e2a3b;
+    --text:#e9edf3;
+    --text-dim:#9aa7b8;
+    --text-faint:#5c6b80;
+    --ai:#a78bfa;
+    --sec:#fb923c;
+    --net:#22d3ee;
+    --ai-dim:rgba(167,139,250,.13);
+    --sec-dim:rgba(251,146,60,.13);
+    --net-dim:rgba(34,211,238,.13);
+    --neu:#94a3b8;
+    --neu-dim:rgba(148,163,184,.10);
+    --radius-s:8px;
+    --radius-m:14px;
+    --radius-l:20px;
+    --max:1140px;
+    --font-d:'Space Grotesk',sans-serif;
+    --font-b:'IBM Plex Sans',sans-serif;
+    --font-m:'IBM Plex Mono',monospace;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:76px; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-b);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg,canvas{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul,dl{ margin:0; padding:0; }
+  h1,h2,h3{ font-family:var(--font-d); font-weight:600; margin:0; letter-spacing:-0.01em; }
+  p{ margin:0; }
+
+  :focus-visible{ outline:2px solid var(--net); outline-offset:3px; border-radius:2px; }
+
+  .section{ max-width:var(--max); margin-inline:auto; padding-inline:clamp(1.25rem,4vw,2.5rem); }
+  .section-band{ padding-block:clamp(4rem,9vw,7rem); }
+  .eyebrow{
+    display:block; font-family:var(--font-m); font-size:.75rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--text-faint); margin-bottom:.9rem;
+  }
+  .section-head{ margin-bottom:clamp(2rem,5vw,3.25rem); max-width:640px; }
+  .section-head h2{ font-size:clamp(1.7rem,2.6vw + 1rem,2.6rem); }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- tags ---------- */
+  .tag{
+    font-family:var(--font-m); font-size:.7rem; letter-spacing:.02em;
+    padding:.32em .7em; border-radius:999px; display:inline-flex; align-items:center;
+    white-space:nowrap; border:1px solid transparent; line-height:1.4;
+  }
+  .tag-ai{ color:var(--ai); background:var(--ai-dim); border-color:rgba(167,139,250,.35); }
+  .tag-sec{ color:var(--sec); background:var(--sec-dim); border-color:rgba(251,146,60,.35); }
+  .tag-net{ color:var(--net); background:var(--net-dim); border-color:rgba(34,211,238,.35); }
+  .tag-neu{ color:var(--neu); background:var(--neu-dim); border-color:rgba(148,163,184,.28); }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:.5rem; }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:var(--font-b); font-weight:600; font-size:.92rem;
+    padding:.8em 1.4em; border-radius:999px; display:inline-flex; align-items:center; gap:.5em;
+    border:1px solid var(--border); transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--text); color:var(--bg); border-color:var(--text); }
+  .btn-primary:hover{ background:#fff; }
+  .btn-ghost{ background:transparent; color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--net); color:var(--net); }
+  .btn-small{ font-size:.82rem; padding:.6em 1.1em; }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem clamp(1.25rem,4vw,2.5rem); background:rgba(10,14,20,.78);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border);
+  }
+  .nav-mark{ font-family:var(--font-d); font-weight:600; font-size:clamp(.92rem,2.4vw,1.2rem); letter-spacing:-.01em; white-space:nowrap; }
+  .nav-mark-accent{ color:var(--net); }
+  .nav-toggle{
+    display:none; flex-direction:column; justify-content:center; gap:5px; width:34px; height:34px;
+    background:none; border:1px solid var(--border); border-radius:8px; cursor:pointer;
+  }
+  .nav-toggle span{ display:block; height:1.5px; margin-inline:8px; background:var(--text); }
+  .nav-links{ display:flex; align-items:center; gap:clamp(1.25rem,2.5vw,2.25rem); }
+  .nav-links a{ font-size:.92rem; color:var(--text-dim); transition:color .15s ease; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links .nav-cta{
+    color:var(--text); border:1px solid var(--border); border-radius:999px; padding:.5em 1.1em; font-size:.85rem;
+  }
+  .nav-links .nav-cta:hover{ border-color:var(--net); color:var(--net); }
+
+  @media (max-width:760px){
+    .nav-toggle{ display:flex; }
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:var(--bg-soft);
+      border-bottom:1px solid var(--border); flex-direction:column; align-items:flex-start;
+      gap:0; padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.25rem; display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ padding:.85rem 0; width:100%; border-bottom:1px solid var(--border); }
+    .nav-links .nav-cta{ margin-top:.85rem; border-radius:999px; text-align:center; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; min-height:92vh; display:flex; align-items:center; overflow:hidden; }
+  .hero canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hero-fade{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(60% 55% at 30% 30%, rgba(10,14,20,0) 0%, rgba(10,14,20,.55) 70%, var(--bg) 100%),
+      linear-gradient(180deg, rgba(10,14,20,.1) 0%, var(--bg) 96%);
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:var(--max); margin-inline:auto; padding:clamp(2.5rem,6vw,4rem) clamp(1.25rem,4vw,2.5rem); }
+  .status-chip{
+    display:inline-flex; align-items:center; gap:.55em; font-family:var(--font-m); font-size:.78rem;
+    color:var(--text-dim); border:1px solid var(--border); background:rgba(255,255,255,.03);
+    padding:.45em .9em; border-radius:999px; margin-bottom:1.75rem;
+  }
+  .status-chip .dot{ width:7px; height:7px; border-radius:50%; background:var(--net); box-shadow:0 0 0 3px var(--net-dim); }
+  @media (prefers-reduced-motion:no-preference){
+    .status-chip .dot{ animation:pulse 2.2s ease-in-out infinite; }
+  }
+  .hero-title{ font-size:clamp(2.6rem,4.6vw + 1.4rem,5.4rem); line-height:1.02; margin-bottom:1.5rem; max-width:14ch; }
+  .hero-tagline{ font-size:clamp(1.05rem,1.1vw + .8rem,1.35rem); color:var(--text); max-width:44rem; margin-bottom:1rem; line-height:1.55; }
+  .hero-tagline .tag{ margin:0 .1em; }
+  .hero-sub{ font-size:1rem; color:var(--text-dim); max-width:38rem; margin-bottom:2.25rem; line-height:1.7; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2.5rem; }
+  .hero-links{ display:flex; flex-wrap:wrap; gap:1.5rem; }
+  .hero-links a{ font-family:var(--font-m); font-size:.85rem; color:var(--text-faint); border-bottom:1px solid transparent; padding-bottom:2px; }
+  .hero-links a:hover{ color:var(--net); border-color:var(--net); }
+  .scroll-cue{
+    position:absolute; left:50%; bottom:2rem; transform:translateX(-50%); z-index:2;
+    font-family:var(--font-m); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .scroll-cue{ animation:bob 2.4s ease-in-out infinite; }
+  }
+  @media (max-width:600px){ .scroll-cue{ display:none; } }
+
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+  @keyframes bob{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,6px); } }
+
+  /* ---------- about ---------- */
+  .spec-sheet{
+    max-width:560px;
+    border:1px solid var(--border); border-radius:var(--radius-m); overflow:hidden; background:var(--panel);
+  }
+  .spec-sheet .row{
+    display:grid; grid-template-columns:42% 1fr; gap:1rem; padding:.9rem 1.15rem;
+    border-bottom:1px solid var(--border);
+  }
+  .spec-sheet .row:last-child{ border-bottom:none; }
+  .spec-sheet dt{ font-family:var(--font-m); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); align-self:center; }
+  .spec-sheet dd{ margin:0; font-size:.92rem; color:var(--text); }
+  .spec-sheet dd .tag{ margin-right:.35em; margin-bottom:.25em; }
+
+  /* ---------- projects ---------- */
+  .projects-lede{ color:var(--text-dim); font-size:1.05rem; max-width:46rem; margin-bottom:2.75rem; }
+  .project-featured{
+    position:relative; border:1px solid var(--border); border-radius:var(--radius-l);
+    padding:clamp(1.75rem,4.5vw,3rem); margin-bottom:1.75rem; overflow:hidden;
+    background:linear-gradient(155deg, rgba(34,211,238,.06), rgba(167,139,250,.05) 55%, transparent 100%);
+  }
+  .project-featured .path{ font-family:var(--font-m); font-size:.78rem; color:var(--text-faint); margin-bottom:.6rem; }
+  .project-featured h3{ font-size:clamp(1.5rem,2vw + 1rem,2.15rem); margin-bottom:.85rem; }
+  .project-featured .tag-row{ margin-bottom:1.25rem; }
+  .project-featured p.desc{ color:var(--text-dim); font-size:1rem; line-height:1.75; max-width:62ch; margin-bottom:1.5rem; }
+  .stat-row{ display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.75rem; }
+  .stat-chip{
+    font-family:var(--font-m); font-size:.76rem; color:var(--text); background:var(--panel-2);
+    border:1px solid var(--border); padding:.5em .85em; border-radius:8px;
+  }
+  .cta-row{ display:flex; flex-wrap:wrap; gap:.9rem; }
+
+  .project-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:1.25rem; margin-bottom:3rem; }
+  .project-card{
+    display:flex; flex-direction:column; gap:.9rem; border:1px solid var(--border); background:var(--panel);
+    border-radius:var(--radius-m); padding:1.5rem;
+  }
+  .project-card .path{ font-family:var(--font-m); font-size:.7rem; color:var(--text-faint); }
+  .project-card h3{ font-size:1.2rem; }
+  .project-card p{ color:var(--text-dim); font-size:.92rem; line-height:1.65; flex-grow:1; }
+  .project-card .card-link{ font-family:var(--font-m); font-size:.8rem; color:var(--net); align-self:flex-start; border-bottom:1px solid rgba(34,211,238,.4); }
+  .project-card .card-link:hover{ color:var(--text); border-color:var(--text); }
+  .project-card .card-links{ display:flex; gap:1.1rem; flex-wrap:wrap; }
+
+  .coursework{ border-top:1px solid var(--border); padding-top:2rem; }
+  .coursework h3{ font-family:var(--font-m); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); font-weight:500; margin-bottom:1.25rem; }
+  .coursework ul{ list-style:none; display:flex; flex-direction:column; }
+  .coursework li{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem;
+    padding:.9rem 0; border-bottom:1px solid var(--border);
+  }
+  .coursework li:last-child{ border-bottom:none; }
+  .coursework .cw-title{ font-family:var(--font-b); font-weight:600; color:var(--text); font-size:.96rem; }
+  .coursework .cw-desc{ color:var(--text-dim); font-size:.9rem; flex-basis:100%; }
+  .coursework .cw-link{ font-family:var(--font-m); font-size:.78rem; color:var(--net); margin-left:auto; }
+
+  /* ---------- experience ---------- */
+  .timeline{ list-style:none; display:flex; flex-direction:column; gap:2rem; max-width:640px; }
+  .timeline li{ position:relative; padding-left:1.75rem; border-left:1px solid var(--border); padding-bottom:.25rem; }
+  .timeline li::before{
+    content:''; position:absolute; left:-5px; top:.4rem; width:9px; height:9px; border-radius:50%;
+    background:var(--net); box-shadow:0 0 0 4px var(--net-dim);
+  }
+  .timeline .tl-tag{ font-family:var(--font-m); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text-faint); display:block; margin-bottom:.5rem; }
+  .timeline h3{ font-size:1.15rem; margin-bottom:.4rem; }
+  .timeline p{ color:var(--text-dim); font-size:.92rem; }
+
+  /* ---------- contact ---------- */
+  .contact-band{ background:var(--bg-soft); border-top:1px solid var(--border); }
+  .contact-band h2{ font-size:clamp(2rem,3.2vw + 1rem,3.2rem); margin-bottom:1rem; }
+  .contact-band > .section > p{ color:var(--text-dim); font-size:1.05rem; max-width:38rem; margin-bottom:2.5rem; }
+  .contact-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+  .contact-card{
+    display:flex; flex-direction:column; gap:.4rem; border:1px solid var(--border); background:var(--panel);
+    border-radius:var(--radius-m); padding:1.35rem; transition:border-color .15s ease, transform .15s ease;
+  }
+  .contact-card:hover{ border-color:var(--net); transform:translateY(-2px); }
+  .contact-card .mono{ font-family:var(--font-m); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); }
+  .contact-card .value{ font-size:1rem; color:var(--text); word-break:break-word; }
+
+  footer{ padding:2.5rem clamp(1.25rem,4vw,2.5rem) 3rem; }
+  footer p{ font-family:var(--font-m); font-size:.78rem; color:var(--text-faint); max-width:var(--max); margin-inline:auto; }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <a href="#top" class="nav-mark" aria-label="Back to top">Amir Mohammad <span class="nav-mark-accent">Mofateh</span></a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="netCanvas" aria-hidden="true"></canvas>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="status-chip"><span class="dot" aria-hidden="true"></span> Open to research collaboration &amp; internships</p>
+    <h1 class="hero-title">Amir Mohammad Mofateh</h1>
+    <p class="hero-tagline">Computer Engineering student at Isfahan University of Technology, building across <span class="tag tag-ai">AI</span> <span class="tag tag-sec">Cybersecurity</span> and <span class="tag tag-net">Networks</span>.</p>
+    <p class="hero-sub">From a hand-rolled VPN tunnel built on raw sockets to a key-value store with zero STL containers, I like pulling systems apart until I understand exactly how they hold together.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+    <div class="hero-links">
+      <a href="https://github.com/AMiR-Mofateh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/amirmohammadmofateh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://t.me/AMIR118M" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="mailto:amirmofateh11@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll ↓</div>
+</section>
+
+<section class="section section-band" id="about">
+  <div class="reveal">
+    <span class="eyebrow">— About</span>
+    <h2>Systems, end to end.</h2>
+  </div>
+  <dl class="spec-sheet reveal">
+      <div class="row"><dt>Location</dt><dd>Isfahan, Iran</dd></div>
+      <div class="row"><dt>Institution</dt><dd>Isfahan University of Technology</dd></div>
+      <div class="row"><dt>Program</dt><dd>B.Sc. Computer Engineering</dd></div>
+      <div class="row"><dt>Admitted</dt><dd>1403 AP · Fall 2024</dd></div>
+      <div class="row"><dt>GPA</dt><dd>18.6 / 20.0</dd></div>
+      <div class="row"><dt>Focus</dt><dd><span class="tag tag-ai">AI</span><span class="tag tag-sec">Security</span><span class="tag tag-net">Networks</span></dd></div>
+      <div class="row"><dt>Currently TA-ing</dt><dd>Advanced Programming Fundamentals</dd></div>
+      <div class="row"><dt>Next</dt><dd>Graduate study in Europe</dd></div>
+    </dl>
+</section>
+
+<section class="section section-band" id="projects">
+  <div class="reveal">
+    <span class="eyebrow">— Projects</span>
+    <h2>Selected work</h2>
+  </div>
+  <p class="projects-lede reveal">Five systems, five layers of the stack — from a CPU pipeline to a browser tab.</p>
+
+  <article class="project-featured reveal">
+    <p class="path">AMiR-Mofateh / Tunneling-VPN-PROXY-Core-Implementation</p>
+    <h3>VPN &amp; SOCKS5 Proxy Tunnel</h3>
+    <div class="tag-row">
+      <span class="tag tag-sec">Cybersecurity</span>
+      <span class="tag tag-net">Networking</span>
+    </div>
+    <p class="desc">A userspace VPN and SOCKS5 proxy built entirely from scratch — directly on raw TCP sockets and a Linux TUN interface, with zero third-party VPN libraries. It runs in two modes: full-tunnel routing through the TUN device, or SOCKS5 proxying for per-application traffic. Validated end-to-end across a two-machine VirtualBox test network as the final project for Computer Networks.</p>
+    <div class="stat-row">
+      <span class="stat-chip">2 modes — TUN &amp; SOCKS5</span>
+      <span class="stat-chip">0 third-party VPN libs</span>
+      <span class="stat-chip">Tested across 2 VMs</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-small" href="https://github.com/AMiR-Mofateh/Tunneling-VPN-PROXY-Core-Implementation" target="_blank" rel="noopener noreferrer">View source →</a>
+    </div>
+  </article>
+
+  <div class="project-grid">
+    <article class="project-card reveal">
+      <p class="path">AMiR-Mofateh / IUT_COMP</p>
+      <h3>RISC-V Pipelined Processor</h3>
+      <div class="tag-row">
+        <span class="tag tag-neu">Computer Architecture</span>
+        <span class="tag tag-neu">Systems</span>
+      </div>
+      <p>A RISC-V processor built from the ground up: pipelined, with hazard forwarding and Thumb instruction support. Final project for Computer Architecture and Organization.</p>
+      <a class="card-link" href="https://github.com/AMiR-Mofateh/IUT_COMP" target="_blank" rel="noopener noreferrer">View source →</a>
+    </article>
+
+    <article class="project-card reveal">
+      <p class="path">AMiR-Mofateh / Hash-AVL-LRU-Store</p>
+      <h3>In-Memory Key-Value Store</h3>
+      <div class="tag-row">
+        <span class="tag tag-neu">Data Structures</span>
+        <span class="tag tag-neu">Systems Programming</span>
+      </div>
+      <p>A Redis-style store built from first principles in C++ — a hash table, an LRU list, and an AVL tree sharing a single node in memory, with zero STL containers. Compiled to WebAssembly as an interactive in-browser visualizer.</p>
+      <div class="card-links">
+        <a class="card-link" href="https://amir-mofateh.github.io/Hash-AVL-LRU-Store/" target="_blank" rel="noopener noreferrer">Live demo →</a>
+        <a class="card-link" href="https://github.com/AMiR-Mofateh/Hash-AVL-LRU-Store" target="_blank" rel="noopener noreferrer">Source →</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <p class="path">mostafa06saeedi / HIS_Database</p>
+      <h3>Hospital Information System</h3>
+      <div class="tag-row">
+        <span class="tag tag-neu">Full-Stack</span>
+        <span class="tag tag-neu">Databases</span>
+      </div>
+      <p>A team-built information system for hospital operations. Flask on the backend, PostgreSQL — via Supabase — modeled through SQLAlchemy. Schema and data layer are locked in; the interface layer is next.</p>
+      <a class="card-link" href="https://github.com/mostafa06saeedi/HIS_Database" target="_blank" rel="noopener noreferrer">Team repository →</a>
+    </article>
+
+    <article class="project-card reveal">
+      <p class="path">AMiR-Mofateh / PlotaGame</p>
+      <h3>PlotaGame</h3>
+      <div class="tag-row">
+        <span class="tag tag-neu">Systems Programming</span>
+        <span class="tag tag-neu">Software Engineering</span>
+      </div>
+      <p>A multiplayer board-game hub with real client-server architecture, written in C++ with Qt. Connect Four and Othello, playable head-to-head over a network connection. Final project for Advanced Programming — the same course I now TA.</p>
+      <a class="card-link" href="https://github.com/AMiR-Mofateh/PlotaGame" target="_blank" rel="noopener noreferrer">View source →</a>
+    </article>
+  </div>
+
+  <div class="coursework reveal">
+    <h3>Coursework &amp; other work</h3>
+    <ul>
+      <li>
+        <span class="cw-title">Threaded TCP Chat Client/Server</span>
+        <span class="tag tag-net">Networking</span>
+        <span class="cw-desc">Python — a Transport-Layer assignment for Computer Networks, run as a live multi-client chat session.</span>
+      </li>
+      <li>
+        <span class="cw-title">Terminal-Based Offline Messenger</span>
+        <span class="tag tag-neu">C++</span>
+        <span class="cw-desc">A terminal-based messaging application built for offline use.</span>
+        <a class="cw-link" href="https://github.com/AMiR-Mofateh/Terminal-Based-Offline-Messenger-Project" target="_blank" rel="noopener noreferrer">View source →</a>
+      </li>
+      <li>
+        <span class="cw-title">IUT AI Tech-Stack 2026 Admissions Challenge</span>
+        <span class="tag tag-ai">Machine Learning</span>
+        <span class="cw-desc">Kaggle binary-classification exercise predicting cohort admission from applicant academic/skill features.</span>
+      </li>
+      <li>
+        <span class="cw-title">Machine Learning Specialization</span>
+        <span class="tag tag-ai">In Progress</span>
+        <span class="cw-desc">Andrew Ng / DeepLearning.AI, via Coursera — currently working through it.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-band" id="experience">
+  <div class="reveal">
+    <span class="eyebrow">— Experience</span>
+    <h2>In the classroom.</h2>
+  </div>
+  <ul class="timeline reveal">
+    <li>
+      <span class="tl-tag">Current</span>
+      <h3>Teaching Assistant — Advanced Programming Fundamentals</h3>
+      <p>Isfahan University of Technology · with Dr. Iranidoost</p>
+    </li>
+    <li>
+      <span class="tl-tag">Earlier · two terms</span>
+      <h3>Teaching Assistant — Basic Programming</h3>
+      <p>Isfahan University of Technology · with Dr. Zahabi and Dr. Nazari</p>
+    </li>
+  </ul>
+</section>
+
+<section class="contact-band" id="contact">
+  <div class="section section-band reveal">
+    <span class="eyebrow">— Contact</span>
+    <h2>Let's build something.</h2>
+    <p>Open to research collaborations, internships, and interesting systems problems — reach out on whichever channel is easiest.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:amirmofateh11@gmail.com">
+        <span class="mono">Email</span>
+        <span class="value">amirmofateh11@gmail.com</span>
+      </a>
+      <a class="contact-card" href="https://github.com/AMiR-Mofateh" target="_blank" rel="noopener noreferrer">
+        <span class="mono">GitHub</span>
+        <span class="value">@AMiR-Mofateh</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/amirmohammadmofateh" target="_blank" rel="noopener noreferrer">
+        <span class="mono">LinkedIn</span>
+        <span class="value">Amir Mohammad Mofateh</span>
+      </a>
+      <a class="contact-card" href="https://t.me/AMIR118M" target="_blank" rel="noopener noreferrer">
+        <span class="mono">Telegram</span>
+        <span class="value">@AMIR118M</span>
+      </a>
+    </div>
+  </div>
+  <footer>
+    <p>© 2026 Amir Mohammad Mofateh · Designed and built from scratch — no template.</p>
+  </footer>
+</section>
+
+<script>
+  // mobile nav toggle
+  (function(){
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    if(!navToggle || !navLinks) return;
+    navToggle.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      });
+    });
+  })();
+
+  // scroll reveal
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+      els.forEach(function(el){ io.observe(el); });
+    } else {
+      els.forEach(function(el){ el.classList.add('is-visible'); });
+    }
+  })();
+
+  // hero network-graph canvas: nodes + drifting "packets" along edges
+  (function(){
+    var canvas = document.getElementById('netCanvas');
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w, h, nodes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var COLORS = ['#a78bfa', '#fb923c', '#22d3ee'];
+    var MAXDIST = 170;
+    var currentEdges = [];
+    var lastEdgeRefresh = 0;
+    var packets = [];
+
+    function resize(){
+      var rect = canvas.parentElement.getBoundingClientRect();
+      w = rect.width; h = rect.height;
+      canvas.width = Math.max(1, w * dpr);
+      canvas.height = Math.max(1, h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initNodes();
+      currentEdges = computeEdges();
+    }
+
+    function initNodes(){
+      var count = Math.max(16, Math.min(46, Math.floor((w * h) / 26000)));
+      nodes = [];
+      for(var i = 0; i < count; i++){
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12,
+          r: Math.random() * 1.4 + 1.2
+        });
+      }
+    }
+
+    function computeEdges(){
+      var list = [];
+      for(var i = 0; i < nodes.length; i++){
+        for(var j = i + 1; j < nodes.length; j++){
+          var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if(d < MAXDIST) list.push([i, j, d]);
+        }
+      }
+      return list;
+    }
+
+    function spawnPacket(){
+      if(currentEdges.length === 0) return;
+      var e = currentEdges[Math.floor(Math.random() * currentEdges.length)];
+      var forward = Math.random() < 0.5;
+      packets.push({
+        a: forward ? nodes[e[0]] : nodes[e[1]],
+        b: forward ? nodes[e[1]] : nodes[e[0]],
+        t: 0,
+        speed: 0.006 + Math.random() * 0.007,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+      });
+    }
+
+    function frame(ts){
+      ctx.clearRect(0, 0, w, h);
+
+      for(var i = 0; i < nodes.length; i++){
+        var n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if(n.x < 0 || n.x > w) n.vx *= -1;
+        if(n.y < 0 || n.y > h) n.vy *= -1;
+      }
+
+      if(ts - lastEdgeRefresh > 1200){
+        currentEdges = computeEdges();
+        lastEdgeRefresh = ts;
+      }
+
+      ctx.lineWidth = 1;
+      for(var k = 0; k < currentEdges.length; k++){
+        var e = currentEdges[k];
+        var a = nodes[e[0]], b = nodes[e[1]];
+        var alpha = (1 - e[2] / MAXDIST) * 0.16;
+        ctx.strokeStyle = 'rgba(148,178,209,' + alpha + ')';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      for(var m = 0; m < nodes.length; m++){
+        var nd = nodes[m];
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(180,196,214,0.35)';
+        ctx.arc(nd.x, nd.y, nd.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if(!reduceMotion && Math.random() < 0.02 && packets.length < 6) spawnPacket();
+
+      var remaining = [];
+      for(var p = 0; p < packets.length; p++){
+        var pk = packets[p];
+        pk.t += pk.speed;
+        if(pk.t >= 1) continue;
+        var x = pk.a.x + (pk.b.x - pk.a.x) * pk.t;
+        var y = pk.a.y + (pk.b.y - pk.a.y) * pk.t;
+        ctx.beginPath();
+        ctx.fillStyle = pk.color;
+        ctx.shadowColor = pk.color;
+        ctx.shadowBlur = 8;
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        remaining.push(pk);
+      }
+      packets = remaining;
+
+      if(!reduceMotion) requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    if(reduceMotion){
+      frame(0);
+    } else {
+      requestAnimationFrame(frame);
+    }
+  })();
+</script>
+</body>
+</html>
